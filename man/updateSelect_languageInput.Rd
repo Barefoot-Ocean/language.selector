@@ -13,7 +13,10 @@ updateSelect_languageInput(session, inputId, value, configuration = NULL)
 
 \item{value}{The new selected language code.}
 
-\item{configuration}{Optional list to update the configuration (languages).}
+\item{configuration}{Optional list to update the configuration. May contain
+\code{languages}, \code{position} and/or \code{display} (see
+\code{\link{select_languageInput}}). Keys that are omitted fall back to
+their defaults on the client, so pass the full list when changing it.}
 }
 \value{
 Called for side effects (updating the input).

@@ -1,3 +1,27 @@
+# language.selector 0.2.0
+
+## New features
+
+* `select_languageInput()` gains a `position` argument:
+  - `"fixed"` (default) keeps the floating button in the bottom-left corner.
+  - `"inline"` renders the button in normal document flow so it can be placed
+    next to other controls, e.g. in a navbar or page header.
+* `select_languageInput()` gains a `display` argument controlling how options
+  open: `"auto"` (menu on desktop, modal on mobile - the previous behaviour),
+  `"modal"` (always modal) or `"menu"` (always horizontal menu). When
+  `position = "inline"` and `display` is not supplied, the modal is used on all
+  screen sizes so opening the selector never reflows neighbouring controls.
+* The container now carries modifier classes
+  (`language-select-container--fixed` / `--inline` and
+  `language-select-container--menu` / `--modal`) for targeted styling.
+
+## Bug fixes
+
+* The highlighted flag now follows the value set from the server with
+  `updateSelect_languageInput()` (previously only the Shiny input value changed).
+* Pressing Escape closes the open menu or modal.
+* Flag buttons expose the language name via `title` / `aria-label`.
+
 # language.selector 0.1.1
 
 * Updated build toolchain to webpack 5 to address security vulnerabilities

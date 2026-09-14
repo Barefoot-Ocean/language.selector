@@ -1,9 +1,20 @@
 .language-select-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Floating button in the bottom-left corner (default / legacy behaviour) */
+.language-select-container--fixed {
   position: fixed;
   bottom: 20px;
   left: 20px;
-  display: flex;
-  align-items: center;
+}
+
+/* Inline: rendered in normal document flow, e.g. inside a navbar */
+.language-select-container--inline {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
 }
 
 .language-select-radial-button {

@@ -33,9 +33,40 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
+## Positioning
+
+By default the button floats in the bottom-left corner of the viewport. Use
+`position = "inline"` to render it in normal document flow, e.g. next to other
+icons in a navbar. An inline selector opens a modal on every screen size unless
+you override `display`:
+
+```r
+div(
+  class = "navbar-controls",
+  actionButton("filters", "Filters"),
+  select_languageInput(
+    inputId = "language",
+    default_language = "en",
+    languages = language.selector::languages,
+    position = "inline"          # display defaults to "modal" here
+  )
+)
+```
+
+| `position` | `display` default | Behaviour |
+|------------|-------------------|-----------|
+| `"fixed"`  | `"auto"`          | Floating bottom-left; horizontal menu on desktop, modal on mobile |
+| `"inline"` | `"modal"`         | In document flow; modal on all screen sizes |
+
+`display` can always be forced to `"auto"`, `"modal"` or `"menu"`.
+
+The container gets modifier classes you can target from your own CSS:
+`language-select-container--fixed`, `--inline`, `--menu`, `--modal`.
+
 ## Features
 
 - Responsive design: horizontal menu on desktop, modal popup on mobile/tablet
+- Floating (fixed corner) or inline placement, with the popup style selectable
 - Built-in flag icons for 10 languages
 - Click outside to close on both desktop and mobile
 - CSS class-based icons (easily extensible)
@@ -115,6 +146,8 @@ server <- function(input, output, session) {
 | `inputId` | The input slot for accessing the value |
 | `default_language` | Default language code (e.g., "en") |
 | `languages` | List of language configs with `name`, `lang`, `icon` |
+| `position` | `"fixed"` (floating bottom-left, default) or `"inline"` (in document flow) |
+| `display` | `"auto"` (responsive), `"modal"` or `"menu"`; defaults to `"auto"` for fixed and `"modal"` for inline |
 
 ### updateSelect_languageInput()
 

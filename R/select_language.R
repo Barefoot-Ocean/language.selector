@@ -17,6 +17,22 @@
 #'     \item{icon}{Icon filename (for reference, actual display uses CSS classes)}
 #'   }
 #'   Use \code{language.selector::languages} for built-in configuration.
+#' @param position Where the selector button is rendered:
+#'   \describe{
+#'     \item{\code{"fixed"}}{(default) Floating button pinned to the bottom-left
+#'       corner of the viewport. This is the original behaviour.}
+#'     \item{\code{"inline"}}{Rendered in normal document flow, so it can be placed
+#'       next to other controls (e.g. in a navbar or header).}
+#'   }
+#' @param display How the language options are shown after clicking the button:
+#'   \describe{
+#'     \item{\code{"auto"}}{Horizontal menu on desktop, modal popup on mobile
+#'       (viewport width <= 768px). Default when \code{position = "fixed"}.}
+#'     \item{\code{"modal"}}{Always open a centered modal popup. Default when
+#'       \code{position = "inline"}, since an expanding horizontal menu would push
+#'       neighbouring controls around.}
+#'     \item{\code{"menu"}}{Always open the horizontal menu.}
+#'   }
 #'
 #' @return A Shiny input element that can be placed in UI definitions.
 #'
@@ -41,6 +57,24 @@
 #' }
 #'
 #' shinyApp(ui, server)
+#'
+#' # Inline in a header, next to other controls (opens a modal on all screen sizes)
+#' ui <- fluidPage(
+#'   div(
+#'     style = "display: flex; justify-content: space-between; align-items: center;",
+#'     h1("My app"),
+#'     div(
+#'       style = "display: flex; gap: 1rem; align-items: center;",
+#'       actionButton("filters", "Filters"),
+#'       select_languageInput(
+#'         inputId = "language",
+#'         default_language = "en",
+#'         languages = language.selector::languages,
+#'         position = "inline"
+#'       )
+#'     )
+#'   )
+#' )
 #' }
 #'
 #' @importFrom reactR createReactShinyInput
@@ -52,7 +86,22 @@
 #' @seealso \code{\link{generate_icon_css}} for adding custom icons
 #'
 #' @export
-select_languageInput <- function(inputId, default_language, languages) {
+select_languageInput <- function(inputId,
+                                 default_language,
+                                 languages,
+                                 position = c("fixed", "inline"),
+                                 display = c("auto", "modal", "menu")) {
+
+  position <- match.arg(position)
+
+  # When `display` is not given explicitly, an inline selector defaults to the
+  # modal so that opening it never reflows neighbouring controls; the fixed
+  # (floating) selector keeps the original responsive behaviour.
+  if (missing(display)) {
+    display <- if (position == "inline") "modal" else "auto"
+  } else {
+    display <- match.arg(display)
+  }
 
   # Single dependency with bundle, CSS, and icons
   bundle_dep <- htmltools::htmlDependency(
@@ -70,7 +119,11 @@ select_languageInput <- function(inputId, default_language, languages) {
     "select_language",
     bundle_dep,
     default = default_language,
-    list(languages = languages),
+    list(
+      languages = languages,
+      position = position,
+      display = display
+    ),
     htmltools::tags$span
   )
 }
@@ -82,7 +135,10 @@ select_languageInput <- function(inputId, default_language, languages) {
 #' @param session The Shiny session object.
 #' @param inputId The id of the input to update.
 #' @param value The new selected language code.
-#' @param configuration Optional list to update the configuration (languages).
+#' @param configuration Optional list to update the configuration. May contain
+#'   \code{languages}, \code{position} and/or \code{display} (see
+#'   \code{\link{select_languageInput}}). Keys that are omitted fall back to
+#'   their defaults on the client, so pass the full list when changing it.
 #'
 #' @return Called for side effects (updating the input).
 #'

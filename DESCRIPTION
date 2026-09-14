@@ -1,13 +1,15 @@
 Package: language.selector
 Title: Interactive Language Selector Component for Shiny Applications
-Version: 0.1.1
+Version: 0.2.0
 Authors@R:
     person("Anastasiia", "Kostiv", role = c("aut", "cre"),
            email = "anastasiia.kostiv@blueventures.org")
 Description: A React-based language selector component for Shiny applications.
     Provides an interactive UI with country flag icons for switching between
-    languages. Features responsive design with desktop horizontal menu and
-    mobile modal popup. Built-in flag icons are bundled with the package.
+    languages. Can float in a corner of the viewport or sit inline next to
+    other controls (e.g. in a navbar). Options open as a horizontal menu or
+    a modal popup, either chosen responsively or forced. Built-in flag icons
+    are bundled with the package.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

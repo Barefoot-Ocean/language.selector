@@ -4,7 +4,13 @@
 \alias{select_languageInput}
 \title{Language Selector Input}
 \usage{
-select_languageInput(inputId, default_language, languages)
+select_languageInput(
+  inputId,
+  default_language,
+  languages,
+  position = c("fixed", "inline"),
+  display = c("auto", "modal", "menu")
+)
 }
 \arguments{
 \item{inputId}{The input slot that will be used to access the value.}
@@ -18,6 +24,24 @@ select_languageInput(inputId, default_language, languages)
 \item{icon}{Icon filename (for reference, actual display uses CSS classes)}
 }
 Use \code{language.selector::languages} for built-in configuration.}
+
+\item{position}{Where the selector button is rendered:
+\describe{
+\item{\code{"fixed"}}{(default) Floating button pinned to the bottom-left
+corner of the viewport. This is the original behaviour.}
+\item{\code{"inline"}}{Rendered in normal document flow, so it can be placed
+next to other controls (e.g. in a navbar or header).}
+}}
+
+\item{display}{How the language options are shown after clicking the button:
+\describe{
+\item{\code{"auto"}}{Horizontal menu on desktop, modal popup on mobile
+(viewport width <= 768px). Default when \code{position = "fixed"}.}
+\item{\code{"modal"}}{Always open a centered modal popup. Default when
+\code{position = "inline"}, since an expanding horizontal menu would push
+neighbouring controls around.}
+\item{\code{"menu"}}{Always open the horizontal menu.}
+}}
 }
 \value{
 A Shiny input element that can be placed in UI definitions.
@@ -53,6 +77,24 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
+
+# Inline in a header, next to other controls (opens a modal on all screen sizes)
+ui <- fluidPage(
+  div(
+    style = "display: flex; justify-content: space-between; align-items: center;",
+    h1("My app"),
+    div(
+      style = "display: flex; gap: 1rem; align-items: center;",
+      actionButton("filters", "Filters"),
+      select_languageInput(
+        inputId = "language",
+        default_language = "en",
+        languages = language.selector::languages,
+        position = "inline"
+      )
+    )
+  )
+)
 }
 
 }
