@@ -20,5 +20,5 @@ Imports:
     shiny
 Depends:
     R (>= 4.0)
-URL: https://github.com/Barefoot-Ocean/language.selector
-BugReports: https://github.com/Barefoot-Ocean/language.selector/issues
+URL: https://github.com/Blue-Ventures-Conservation/language.selector
+BugReports: https://github.com/Blue-Ventures-Conservation/language.selector/issues

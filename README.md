@@ -6,7 +6,7 @@ Interactive language selector component for Shiny applications built with React.
 
 ```r
 # Install from GitHub
-remotes::install_github("Barefoot-Ocean/language.selector")
+remotes::install_github("Blue-Ventures-Conservation/language.selector")
 ```
 
 ## Usage
